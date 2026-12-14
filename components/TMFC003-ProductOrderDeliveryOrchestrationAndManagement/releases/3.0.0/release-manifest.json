@@ -1,0 +1,125 @@
+{
+  "contractVersion": 1,
+  "releaseId": "9f8a282b123b612d",
+  "component": {
+    "id": "TMFC003",
+    "name": "ProductOrderDeliveryOrchestrationAndManagement",
+    "key": "TMFC003-ProductOrderDeliveryOrchestrationAndManagement",
+    "sourceDir": "TMFC003-ProductOrderDeliveryOrchestrationAndManagement"
+  },
+  "source": {
+    "repository": "tmforum-rand/TMForum-ODA-Component-Specification",
+    "tag": "TMFC003-ProductOrderDeliveryOrchestrationAndManagement/v3.0.0-roadmap",
+    "commit": "e8fb189c879b3222d54359a0d1383229069d1578",
+    "version": "3.0.0",
+    "status": "roadmap",
+    "statusRaw": "roadmap",
+    "releaseNotes": {
+      "path": "specifications/TMFC003-ProductOrderDeliveryOrchestrationAndManagement/ReleaseNotes/RELEASE_NOTES.md",
+      "section": "3.0.0 (roadmap)",
+      "files": [
+        {
+          "path": "ReleaseNotes/RELEASE_NOTES.md",
+          "sha256": "3b2b6841645567656225bf2e03527a56d9c51d2f1734321627378d07f4cde472"
+        },
+        {
+          "path": "ReleaseNotes/TMFC003_ProductOrderDeliveryOrchestrationAndManagement_v1.1.1_vs_v3.0.0_difference.md",
+          "sha256": "a8d57ce0777c895fa0c8b5c157d5134c61831615dc9c73152f7418dbf576170d"
+        }
+      ]
+    }
+  },
+  "processing": {
+    "apiVersion": "oda.tmforum.org/v1",
+    "schema": {
+      "version": "1.1.0",
+      "sha256": "3487d167d9fd0fee6275156a36aaa7f57efd19b4aa93d32c1a853626499fac4a"
+    },
+    "handler": "v1_1",
+    "odaCiCommit": "3b4a31deee758fbb935772f1166bfd4fca00d2e0",
+    "apiIndex": {
+      "sha256": "bc174422301eb31ee5fed73173cbf9379dd291f2d7e6a1109cfa0285fc04f0b8"
+    }
+  },
+  "eligibility": {
+    "rule": "v1_1:release-status",
+    "eligible": false,
+    "detail": "TMFC003-ProductOrderDeliveryOrchestrationAndManagement status roadmap is listed in S3_STRAPI_RELEASE_STATUS (preview, production, roadmap) and not listed in CTK_RELEASE_STATUS (preview, production)"
+  },
+  "ctk": {
+    "packaging": "none"
+  },
+  "artifacts": [
+    {
+      "role": "conformance-profile",
+      "path": "ComponentConformanceProfile/TMFC003-ProductOrderDeliveryOrchestrationAndManagement_Conformance.md",
+      "mediaType": "text/markdown",
+      "size": 11718,
+      "sha256": "84037f6ec4c1aaa1b8e3d0c180a3c84ce67192b81cc32257ec023223fc4aa921",
+      "targets": [
+        "rfp",
+        "s3"
+      ]
+    },
+    {
+      "role": "release-notes",
+      "path": "ReleaseNotes/RELEASE_NOTES.md",
+      "mediaType": "text/markdown",
+      "size": 1617,
+      "sha256": "3b2b6841645567656225bf2e03527a56d9c51d2f1734321627378d07f4cde472",
+      "targets": [
+        "rfp"
+      ]
+    },
+    {
+      "role": "release-notes",
+      "path": "ReleaseNotes/TMFC003_ProductOrderDeliveryOrchestrationAndManagement_v1.1.1_vs_v3.0.0_difference.md",
+      "mediaType": "text/markdown",
+      "size": 18959,
+      "sha256": "a8d57ce0777c895fa0c8b5c157d5134c61831615dc9c73152f7418dbf576170d",
+      "targets": [
+        "rfp"
+      ]
+    },
+    {
+      "role": "specification-generated",
+      "path": "Specification/TMFC003-ProductOrderDeliveryOrchestrationAndManagement.yaml",
+      "mediaType": "text/yaml",
+      "size": 35184,
+      "sha256": "1303343562018490e37d4970277d9ab1b0d017d33c803346f81f4563832296f8",
+      "targets": [
+        "rfp",
+        "s3"
+      ]
+    },
+    {
+      "role": "specification-document",
+      "path": "TMFC003_Product_Order_Delivery_Orchestration_and_Management.pdf",
+      "mediaType": "application/pdf",
+      "size": 1695486,
+      "sha256": "4f2e78d564506724fa2cf20e8c7c81f65011b321e16288389bf6bd073b1ba932",
+      "targets": [
+        "rfp",
+        "s3"
+      ]
+    }
+  ],
+  "publication": {
+    "s3": {
+      "prefix": "s3://oda-production/v1.1.0/TMFC003/",
+      "status": "published",
+      "at": "2026-12-14T10:33:50Z"
+    },
+    "rfp": {
+      "status": "published",
+      "tag": "TMFC003-ProductOrderDeliveryOrchestrationAndManagement/v3.0.0-roadmap",
+      "at": "2026-12-14T10:34:09Z"
+    }
+  },
+  "provenance": {
+    "workflowRun": "https://github.com/tmforum-rand/TMForum-ODA-CI/actions/runs/49265838264",
+    "runAttempt": 1,
+    "builtAt": "2026-12-14T10:33:11Z",
+    "requestId": "d5f9b47722836237"
+  }
+}

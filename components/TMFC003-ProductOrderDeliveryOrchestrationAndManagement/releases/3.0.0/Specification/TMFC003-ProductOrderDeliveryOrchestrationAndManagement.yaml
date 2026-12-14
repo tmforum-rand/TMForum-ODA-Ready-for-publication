@@ -1,0 +1,985 @@
+apiVersion: oda.tmforum.org/v1
+kind: Component
+metadata:
+  name: components.oda.tmforum.org
+spec:
+  coreFunction:
+    dependentAPIs:
+    - id: TMF620
+      name: Product Catalog Management API
+      apiSDO: tmForum
+      required: true
+      specification:
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF620_Product_Catalog/5.0.0/swagger/TMF620-Product_Catalog_Management-v5.0.0.oas.yaml
+        resources:
+        - productSpecification:
+          - GET
+          - GET /id
+        - productOffering:
+          - GET
+          - GET /id
+        - productOfferingPrice:
+          - GET
+          - GET /id
+      - version: v4.1.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF620_Product_Catalog/4.1.0/swagger/TMF620_Product_Catalog_Management_API_v4.1.0_swagger.json
+        resources:
+        - productSpecification:
+          - GET
+          - GET /id
+        - productOffering:
+          - GET
+          - GET /id
+        - productOfferingPrice:
+          - GET
+          - GET /id
+    - id: TMF622
+      name: Product Ordering Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF622_Product_Ordering/5.0.0/swagger/TMF622-ProductOrdering-v5.0.0.oas.yaml
+        resources:
+        - productOrder:
+          - GET
+          - GET /id
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF622_Product_Ordering/4.0.0/swagger/TMF622_Product_Ordering_Management_API_v4.0.0_swagger.json
+        resources:
+        - productOrder:
+          - GET
+          - GET /id
+    - id: TMF637
+      name: Product Inventory Management API
+      apiSDO: tmForum
+      required: true
+      specification:
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF637_Product_Inventory/5.0.0/swagger/TMF637-ProductInventory-v5.0.0.oas.yaml
+        resources:
+        - product:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+          - DELETE
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF637_Product_Inventory/4.0.0/swagger/TMF637_Product_Inventory_Management_API_v4.0.0_swagger.json
+        resources:
+        - product:
+          - POST
+          - GET
+          - GET /id
+          - PATCH
+          - DELETE
+    - id: TMF633
+      name: Service Catalog Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF633_Service_Catalog/4.0.0/swagger/TMF633_Service_Catalog_Management_API_v4.0.0_swagger.json
+        resources:
+        - serviceSpecification:
+          - GET
+          - GET /id
+    - id: TMF638
+      name: Service Inventory Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF638_Service_Inventory/5.0.0/swagger/TMF638-Service_Inventory_Management-v5.0.0.oas.yaml
+        resources:
+        - service:
+          - GET
+          - GET /id
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF638_Service_Inventory/4.0.0/swagger/TMF638_Service_Inventory_Management_API_v4.0.0_swagger.json
+        resources:
+        - service:
+          - GET /id
+          - GET
+    - id: TMF641
+      name: Service Ordering Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.2.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF641_Service_Ordering/4.2.0/swagger/TMF641-ServiceOrdering-v4.2.0.swagger.json
+        resources:
+        - serviceOrder:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+          - DELETE
+        - cancelServiceOrder:
+          - GET
+          - GET /id
+          - POST
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/Beta/TMF641_Service_Ordering/5.0.0/swagger/TMF641-ServiceOrdering-v5.0.0.oas.yaml
+        resources:
+        - serviceOrder:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+          - DELETE
+        - cancelServiceOrder:
+          - GET
+          - GET /id
+          - POST
+    - id: TMF634
+      name: Resource Catalog Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.1.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF634_Resource_Catalog/4.1.0/swagger/TMF634_Resource_Catalog_Management_API_v4.1.0_swagger.json
+        resources:
+        - resourceSpecification:
+          - GET
+          - GET /id
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF634_Resource_Catalog/5.0.0/swagger/TMF634-Resource_Catalog_Management-v5.0.0.oas.yaml
+        resources:
+        - resourceSpecification:
+          - GET
+          - GET /id
+    - id: TMF639
+      name: Resource Inventory Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF639_Resource_Inventory/4.0.0/swagger/TMF639_Resource_Inventory_Management_API_v4.0.0_swagger.json
+        resources:
+        - resource:
+          - GET
+          - GET /id
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF639_Resource_Inventory/5.0.0/swagger/TMF639-Resource_Inventory_Management-v5.0.1.oas.yaml
+        resources:
+        - resource:
+          - GET
+          - GET /id
+    - id: TMF652
+      name: Resource Order Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF652_Resource_Order/4.0.0/swagger/TMF652_Resource_Order_Management_API_v4.0.0_swagger.json
+        resources:
+        - resourceOrder:
+          - GET /id
+          - POST
+        - cancelResourceOrder:
+          - GET /id
+          - POST
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/Beta/TMF652_Resource_Order/5.0.0/swagger/TMF652-Resource_Ordering-v5.0.0-rc4.oas.yaml
+        resources:
+        - resourceOrder:
+          - GET /id
+          - POST
+        - cancelResourceOrder:
+          - GET /id
+          - POST
+    - id: TMF701
+      name: Process Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.1.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/Beta/TMF701_Process_Flow/4.1.0/swagger/TMF701_Process_Flow_Management_API_v4.1.0_beta_swagger.json
+        resources:
+        - processFlow:
+          - GET
+          - GET /id
+          - POST
+          - DELETE /id
+        - taskFlow:
+          - GET
+          - GET /id
+          - POST
+          - DELETE /id
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF701_Process_Flow/5.0.0/swagger/TMF701-Process_Management-v5.0.0.oas.yaml
+        resources:
+        - process:
+          - GET
+          - GET /id
+          - POST
+          - DELETE /id
+        - task:
+          - GET
+          - GET /id
+          - POST
+          - DELETE /id
+    - id: TMF651
+      name: Agreement Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF651_Agreement/4.0.0/swagger/TMF651_Agreement_Management_API_v4.0.0_swagger.json
+        resources:
+        - agreement:
+          - GET
+          - GET /id
+    - id: TMF666
+      name: Account Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF666_Account/4.0.0/swagger/TMF666_Account_Management_API_v4.0.0_swagger.json
+        resources:
+        - billingAccount:
+          - GET /id
+          - GET
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF666_Account/5.0.0/swagger/TMF666-Account_Management-v5.0.0.oas.yaml
+        resources:
+        - billingAccount:
+          - GET /id
+          - GET
+    - id: TMF676
+      name: Payment Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF676_Payment/4.0.0/swagger/TMF676_Payment_Management_API_v4.0.0_swagger.json
+        resources:
+        - payment:
+          - GET /id
+          - GET
+    - id: TMF669
+      name: Party Role Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF669_Party_Role/4.0.0/swagger/TMF669_Party_Role_Management_API_v4.0.0_swagger.json
+        resources:
+        - partyRole:
+          - GET
+          - GET /id
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF669_Party_Role/5.0.0/swagger/TMF669-Party_Role_Management-v5.0.0.oas.yaml
+        resources:
+        - partyRole:
+          - GET
+          - GET /id
+        - partyRoleSpecification:
+          - GET
+          - GET /id
+    - id: TMF632
+      name: Party Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF632_Party/4.0.0/swagger/TMF632_Party_Management_API_v4.0.0_swagger.json
+        resources:
+        - individual:
+          - GET
+          - GET /id
+        - organization:
+          - GET
+          - GET /id
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF632_Party/5.0.0/swagger/TMF632-Party_Management-v5.0.0.oas.yaml
+        resources:
+        - individual:
+          - GET
+          - GET /id
+        - organization:
+          - GET
+          - GET /id
+    - id: TMF679
+      name: Product Offering Qualification Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF679_Product_Offering_Qualification/4.0.0/swagger/TMF679_Product_Offering_Qualification_Management_API_v4.0.0_swagger.json
+        resources:
+        - productOfferingQualification:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF679_Product_Offering_Qualification/5.0.0/swagger/TMF679-Product_Offering_Qualification-v5.0.0.oas.yaml
+        resources:
+        - checkProductOfferingQualification:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+    - id: TMF646
+      name: Appointment Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF646_Appointment/4.0.0/swagger/TMF646_Appointment_Management_API_v4.0.0_swagger.json
+        resources:
+        - appointment:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+          - DELETE
+    - id: TMF921
+      name: Intent Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF921_Intent/5.0.0/swagger/TMF921_Intent_Management_v5.0.0.oas.yaml
+        resources:
+        - intent:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+          - DELETE
+    - id: TMF673
+      name: Geographic Address Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF673_Geographic_Address/4.0.0/swagger/TMF673_Geographic_Address_Management_API_v4.0.0_swagger.json
+        resources:
+        - geographicAddress:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+        - geographicSubAddress:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+        - geographicAddressValidation:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/Beta/TMF673_Geographic_Address/5.0.0/swagger/TMF673-GeographicAddress-v5.0.0.oas.yaml
+        resources:
+        - geographicAddress:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+        - geographicSubAddress:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+        - geographicAddressValidation:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+    - id: TMF674
+      name: Geographic Site Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF674_Geographic_Site/4.0.0/swagger/TMF674_Geographic_Site_Management_API_v4.0.0_swagger.json
+        resources:
+        - geographicSite:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF674_Geographic_Site/5.0.0/swagger/TMF674-Geographic_Site-v5.0.0.oas.yaml
+        resources:
+        - geographicSite:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+    - id: TMF675
+      name: Geographic Location Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/Beta/TMF675_Geographic_Location/4.0.0/swagger/TMF675_Geographic_Location_Management_API_v4.0.0_beta_swagger.json
+        resources:
+        - geographicLocation:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+    - id: TMF648
+      name: Quote Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF648_Quote/4.0.0/swagger/TMF648_Quote_Management_API_v4.0.0_swagger.json
+        resources:
+        - quote:
+          - GET
+          - GET /id
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/Beta/TMF648_Quote/5.0.0/swagger/TMF648-Quote-v5.0.0.oas.yaml
+        resources:
+        - quote:
+          - GET
+          - GET /id
+    exposedAPIs:
+    - id: TMF622
+      name: Product Ordering Management API
+      apiSDO: tmForum
+      required: true
+      specification:
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF622_Product_Ordering/5.0.0/swagger/TMF622-ProductOrdering-v5.0.0.oas.yaml
+        resources:
+        - productOrder:
+          - GET
+          - GET /id
+          - POST
+          - PATCH
+          - DELETE
+        - cancelProductOrder:
+          - GET
+          - GET /id
+          - POST
+        path: not_defined
+        developerUI: not_defined
+        implementation: not_defined
+        port: 8080
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF622_Product_Ordering/4.0.0/swagger/TMF622_Product_Ordering_Management_API_v4.0.0_swagger.json
+        resources:
+        - productOrder:
+          - POST
+          - GET
+          - GET /id
+          - PATCH
+          - DELETE
+        - cancelProductOrder:
+          - GET
+          - GET /id
+          - POST
+        path: not_defined
+        developerUI: not_defined
+        implementation: not_defined
+        port: 8080
+    - id: TMF701
+      name: Process Management API
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.1.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/Beta/TMF701_Process_Flow/4.1.0/swagger/TMF701_Process_Flow_Management_API_v4.1.0_beta_swagger.json
+        resources:
+        - processFlow:
+          - POST
+          - GET
+          - GET /id
+          - DELETE
+        - taskFlow:
+          - POST
+          - PATCH
+          - GET
+          - GET /id
+        path: not_defined
+        developerUI: not_defined
+        implementation: not_defined
+        port: 8080
+      - version: v5.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF701_Process_Flow/5.0.0/swagger/TMF701-Process_Management-v5.0.0.oas.yaml
+        resources:
+        - process:
+          - POST
+          - GET
+          - GET /id
+          - PATCH
+        - task:
+          - POST
+          - GET
+          - GET /id
+          - PATCH
+        - processSpecification:
+          - POST
+          - GET
+          - GET /id
+          - PATCH
+        - taskSpecification:
+          - POST
+          - GET
+          - GET /id
+          - PATCH
+        path: not_defined
+        developerUI: not_defined
+        implementation: not_defined
+        port: 8080
+  componentMetadata:
+    id: TMFC003
+    name: ProductOrderDeliveryOrchestrationAndManagement
+    version: 3.0.0
+    description: This component manages, orchestrates, and delivers Product Orders.
+    publicationDate: 2026-12-08
+    status: roadmap
+    functionalBlock: CoreCommerce
+    owners:
+    - email: Redacted
+      name: Redacted
+      url: Redacted
+    maintainers:
+    - name: Redacted
+      email: components@tmforum.org
+      url: Redacted
+    eTOMs:
+    - 1.3.3|Customer_Order_Processing_Management|v26.0
+    - 1.2.27|Product_Order_Management|v26.0
+    - 1.4.5|Service_Activation_Management|v26.0
+    - 1.4.5.6|Issue_Service_Orders|v26.0
+    - 1.6.8|Business_Partner_Order_Management|v26.0
+    functionalFrameworkFunctions:
+    - 16|Fallout_Automated_Correction|v26.0
+    - 17|Fallout_Correction_Information_Collection|v26.0
+    - 18|Fallout_Management_to_Fulfillment_Application_Accessing|v26.0
+    - 19|Fallout_Manual_Correction_Queuing|v26.0
+    - 20|Fallout_Notification|v26.0
+    - 21|Fallout_Orchestration|v26.0
+    - 22|Fallout_Reporting|v26.0
+    - 23|Fallout_Dashboard_System_Log-in_Accessing|v26.0
+    - 24|Pre-populated_Fallout_Information_Presentation|v26.0
+    - 120|Customer_Order_Capturing|v26.0
+    - 172|Customer_Order_Reporting|v26.0
+    - 174|Ordering_Customer_Order_Error_Resolution|v26.0
+    - 175|Customer_Support_Jeopardy_Notification|v26.0
+    - 177|Customer_Order_Take-over_Management|v26.0
+    - 178|Customer_Order_Administration|v26.0
+    - 181|Product_Order_Data_Collection|v26.0
+    - 204|Customer_Order_Entry_Finalization|v26.0
+    - 205|Customer_Order_Eligibility_Validation|v26.0
+    - 208|Customer_Order_Change_Management|v26.0
+    - 209|Customer_Order_Cancellation|v26.0
+    - 211|Customer_Order_Activity_Supervision|v26.0
+    - 212|Customer_Order_Versioning|v26.0
+    - 213|Pending_Customer_Orders_Maintenance|v26.0
+    - 214|Customer_Order_Orchestration|v26.0
+    - 215|Retro-active_Order_Orchestration|v26.0
+    - 217|Customer_Order_Establishment_Tracking|v26.0
+    - 366|Customer_Order_Management|v26.0
+    - 647|Partner_Order_Management|v26.0
+    - 716|Order_Data_Enrichment|v26.0
+    - 717|Calculated_Order_Data_Enrichment|v26.0
+    - 718|Customer_Order_Validation|v26.0
+    - 719|Customer_Order_Storage|v26.0
+    - 756|Fallout_Rule_Based_Error_Correction|v26.0
+    - 1070|Orchestration_Customer_Order_Error_Resolution|v26.0
+    - 1123|Customer_Order_Initialization|v26.0
+    - 1172|Business_Partner_Order_Storage_Management|v26.0
+    - 1173|Business_Partner_Order_Lifecycle_Management|v26.0
+    - 1202|Delivery_Items_Identification|v26.0
+    - 1203|Order_Preparation|v26.0
+    - 1325|Customer_Order_Distribution|v26.0
+    SIDs:
+    - Product_Domain|Product_Order_ABE|v26.0
+    - Business_Partner_Domain|Business_Partner_Product_Order_ABE|v26.0
+    - Customer_Domain|Customer_Product_Order_ABE|CustomerProductOfferingOrderItem_BE|v26.0
+    - Customer_Domain|Customer_Product_Order_ABE|CustomerProductOrder_BE|v26.0
+    - Customer_Domain|Customer_Product_Order_ABE|CustomerProductOrderItem_BE|v26.0
+  managementFunction:
+    exposedAPIs:
+    - name: metrics
+      id: exposedAPI_id
+      apiSDO: not_defined
+      required: false
+      specification:
+      - version: v4.0.0
+        url: '{{.Release.Name}}-{{.Values.component.name}}-sm'
+        apiType: prometheus
+        implementation: '{{.Release.Name}}-{{.Values.component.name}}-sm'
+        path: /{{.Release.Name}}-{{.Values.component.name}}/metrics
+        port: 4000
+        resources: []
+        developerUI: exposedAPI_developerUI
+    dependentAPIs: []
+  securityFunction:
+    canvasSystemRole: '{{ .Values.security.controllerRole }}'
+    secretsManagement:
+      type: sideCar
+      sideCar:
+        port: 8080
+      podSelector:
+        namespace: '{{ .Values.secretsManagement.podSelector.namespace }}'
+        name: '{{ .Values.secretsManagement.podSelector.name }}'
+        serviceaccount: '{{ .Values.secretsManagement.podSelector.serviceaccount }}'
+    exposedAPIs:
+    - id: TMF669
+      name: partyrole
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF669_Party_Role/4.0.0/swagger/TMF669_Party_Role_Management_API_v4.0.0_swagger.json
+        resources: []
+        path: /{{.Release.Name}}-{{.Values.component.name}}/tmf-api/partyRoleManagement/v4
+        developerUI: /{{.Release.Name}}-{{.Values.component.name}}/tmf-api/partyRoleManagement/v4/docs
+        implementation: '{{.Release.Name}}-partyroleapi'
+        port: 8080
+    - id: TMF672
+      name: user-role-permission-management-api
+      apiSDO: tmForum
+      required: false
+      specification:
+      - version: v4.0.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF672_User_Role_Permission/4.0.0/swagger/TMF672_User_Role_Permission_Management_API_v4.0.0_swagger.json
+        resources: []
+        path: /{{.Release.Name}}-{{.Values.component.name}}/tmf-api/userRolePermissionManagement/v4
+        developerUI: /{{.Release.Name}}-{{.Values.component.name}}/tmf-api/userRolePermissionManagement/v4/docs
+        implementation: '{{.Release.Name}}-userrolepermissionapi'
+        port: 8080
+      - version: v5.1.0
+        apiType: openapi
+        url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF672_User_Role_Permission/5.1.0/swagger/TMF672-User_Role_Permission_Management_API-v5.1.0.oas.yaml
+        resources: []
+        path: /{{.Release.Name}}-{{.Values.component.name}}/tmf-api/userRolePermissionManagement/v5
+        developerUI: /{{.Release.Name}}-{{.Values.component.name}}/tmf-api/userRolePermissionManagement/v5/docs
+        implementation: '{{.Release.Name}}-userrolepermissionapi'
+        port: 8080
+    dependentAPIs: []
+  eventNotification:
+    publishedEvents:
+    - id: TMF622
+      name: Product Ordering Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF622_v5.0.0.swagger.json
+        version: v5.0.0
+      apiType: openapi
+      resources:
+      - productOrderStateChangeEvent
+      - productOrderCreateEvent
+      - productOrderAttributeValueChangeEvent
+      - productOrderDeleteEvent
+      - productOrderInformationRequiredEvent
+      - cancelProductOrderCreateEvent
+      - cancelProductOrderStateChangeEvent
+      - cancelProductOrderInformationRequiredEvent
+      apiSDO: not_defined
+    - id: TMF701
+      name: Process Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/OpenApiTable/TMF701_Process_Management/5.0.0/swagger/TMF701-ProcessManagement-v5.0.0.oas.yaml
+        version: v5.0.0
+      apiType: openapi
+      resources:
+      - processFlowCreateEvent
+      - processFlowStateChangeEvent
+      - processFlowDeleteEvent
+      - processFlowAttributeValueChangeEvent
+      - taskFlowCreateEvent
+      - taskFlowStateChangeEvent
+      - taskFlowDeleteEvent
+      - taskFlowAttributeValueChangeEvent
+      - taskFlowInformationRequiredEvent
+      - processCreateEvent
+      - processStateChangeEvent
+      - processDeleteEvent
+      - processAttributeValueChangeEvent
+      - taskCreateEvent
+      - taskStateChangeEvent
+      - taskDeleteEvent
+      - taskAttributeValueChangeEvent
+      - taskInformationRequiredEvent
+      - processSpecificationAttributeValueChangeEvent
+      - processSpecificationCreateEvent
+      - processSpecificationDeleteEvent
+      - processSpecificationStateChangeEvent
+      - taskSpecificationAttributeValueChangeEvent
+      - taskSpecificationCreateEvent
+      - taskSpecificationDeleteEvent
+      - taskSpecificationStateChangeEvent
+      apiSDO: not_defined
+    subscribedEvents:
+    - id: TMF641
+      name: Service Ordering Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF641_v4.1.0.swagger.json
+        version: v4.0.0
+      apiType: openapi
+      developerUI: /{{.Release.Name}}-{{.Values.component.type}}/tmf-api/serviceOrderingManagement/v4/docs
+      resources:
+      - serviceOrderAttributeValueChangeEvent
+      - serviceOrderInformationRequiredEvent
+      - serviceOrderMilestoneEvent
+      - serviceOrderJeopardyEvent
+      - serviceOrderDeleteEvent
+      - cancelServiceOrderStateChangeEvent
+      - cancelServiceOrderInformationRequiredEvent
+      - serviceOrderStateChangeEvent
+      apiSDO: not_defined
+    - id: TMF652
+      name: Resource Order Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF652_v4.0.0.swagger.json
+        version: v4.0.0
+      apiType: openapi
+      developerUI: /{{.Release.Name}}-{{.Values.component.type}}/tmf-api/ResourceOrder/v4/docs
+      resources:
+      - resourceOrderStateChange
+      - resourceOrderAttributeValueChangeEvent
+      - resourceOrderInformationRequiredEvent
+      - cancelResourceOrderStateChange
+      - cancelResourceOrderInformationRequiredEvent
+      apiSDO: not_defined
+    - id: TMF675
+      name: Geographic Location Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/Beta/TMF675_Geographic_Location/4.0.0/swagger/TMF675_Geographic_Location_Management_API_v4.0.0_beta_swagger.json
+        version: v4.0.0
+      apiType: openapi
+      resources:
+      - geographicLocationCreateEvent
+      - geographicLocationAttributeValueChangeEvent
+      - geographicLocationDeleteEvent
+      apiSDO: not_defined
+    - id: TMF674
+      name: Geographic Site Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF674_v4.0.0.swagger.json
+        version: v4.0.0
+      apiType: openapi
+      resources:
+      - geographicSiteCreateEvent
+      - geographicSiteAttributeValueChangeEvent
+      - geographicSiteDeleteEvent
+      - geographicSiteStatusChangeEvent
+      - geographicSiteStateChangeEvent
+      apiSDO: not_defined
+    - id: TMF673
+      name: Geographic Address Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF673_v4.0.0.swagger.json
+        version: v4.0.0
+      apiType: openapi
+      resources:
+      - geographicAddressValidationStateChangeEvent
+      - geographicAddressAttributeValueChangeEvent
+      - geographicAddressCreateEvent
+      - geographicAddressDeleteEvent
+      apiSDO: not_defined
+    - id: TMF921
+      name: Intent Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF921_v4.0.0.swagger.json
+        version: v4.0.0
+      apiType: openapi
+      resources:
+      - intentCreateEvent
+      - intentStatusChangeEvent
+      - intentDeleteEvent
+      - intentAttributeValueChangeEvent
+      apiSDO: not_defined
+    - id: TMF646
+      name: Appointment Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF646_v4.0.0.swagger.json
+        version: v4.0.0
+      apiType: openapi
+      resources:
+      - appointmentStateChange
+      - appointmentCreateEvent
+      - appointmentAttributeValueChangeEvent
+      - appointmentDeleteEvent
+      apiSDO: not_defined
+    - id: TMF679
+      name: Product Offering Qualification Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF679_v4.0.0.swagger.json
+        version: v4.0.0
+      apiType: openapi
+      resources:
+      - productOfferingQualificationCreateEvent
+      - productOfferingQualificationAttributeValueChangeEvent
+      - productOfferingQualificationStateChangeEvent
+      - productOfferingQualificationDeleteEvent
+      - productOfferingQualificationInformationRequiredEvent
+      - checkProductOfferingQualificationCreateEvent
+      - checkProductOfferingQualificationAttributeValueChangeEvent
+      - checkProductOfferingQualificationStateChangeEvent
+      - checkProductOfferingQualificationDeleteEvent
+      apiSDO: not_defined
+    - id: TMF632
+      name: Party Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF632_v5.0.0.swagger.json
+        version: v5.0.0
+      apiType: openapi
+      resources:
+      - individualDeleteEvent
+      - organizationDeleteEvent
+      apiSDO: not_defined
+    - id: TMF669
+      name: Party Role Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF669_v5.0.0.swagger.json
+        version: v5.0.0
+      apiType: openapi
+      resources:
+      - partyRoleDeleteEvent
+      - partyRoleSpecificationDeleteEvent
+      apiSDO: not_defined
+    - id: TMF676
+      name: Payment Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF676_v4.0.0.swagger.json
+        version: v4.0.0
+      apiType: openapi
+      resources:
+      - paymentDeleteEvent
+      apiSDO: not_defined
+    - id: TMF666
+      name: Account Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF666_v5.0.0.swagger.json
+        version: v5.0.0
+      apiType: openapi
+      resources:
+      - billingAccountDeleteEvent
+      apiSDO: not_defined
+    - id: TMF651
+      name: Agreement Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF651_v4.0.0.swagger.json
+        version: v4.0.0
+      apiType: openapi
+      resources:
+      - agreementDeleteEvent
+      apiSDO: not_defined
+    - id: TMF639
+      name: Resource Inventory Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF639_v4.0.0.swagger.json
+        version: v4.0.0
+      apiType: openapi
+      resources:
+      - resourceDeleteEvent
+      apiSDO: not_defined
+    - id: TMF634
+      name: Resource Catalog Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF634_v5.0.0.swagger.json
+        version: v5.0.0
+      apiType: openapi
+      resources:
+      - resourceSpecificationDeleteEvent
+      apiSDO: not_defined
+    - id: TMF638
+      name: Service Inventory Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF638_v5.0.0.swagger.json
+        version: v5.0.0
+      apiType: openapi
+      resources:
+      - serviceDeleteEvent
+      apiSDO: not_defined
+    - id: TMF633
+      name: Service Catalog Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF633_v4.0.0.swagger.json
+        version: v4.0.0
+      apiType: openapi
+      resources:
+      - serviceSpecificationDeleteEvent
+      apiSDO: not_defined
+    - id: TMF637
+      name: Product Inventory Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF637_v5.0.0.swagger.json
+        version: v5.0.0
+      apiType: openapi
+      resources:
+      - productCreateEvent
+      - productAttributeValueChangeEvent
+      - productStateChangeEvent
+      - productDeleteEvent
+      - productBatchEvent
+      apiSDO: not_defined
+    - id: TMF620
+      name: Product Catalog Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF620_v5.0.0.swagger.json
+        version: v5.0.0
+      apiType: openapi
+      resources:
+      - productSpecificationDeleteEvent
+      - productOfferingDeleteEvent
+      - productOfferingPriceDeleteEvent
+      apiSDO: not_defined
+    - id: TMF648
+      name: Quote Management API
+      specification:
+      - url: https://tmf-open-api-table-documents.s3.eu-west-1.amazonaws.com/ODA/TMF648_v4.0.0.swagger.json
+        version: v4.0.0
+      apiType: openapi
+      resources:
+      - quoteDeleteEvent
+      apiSDO: not_defined
