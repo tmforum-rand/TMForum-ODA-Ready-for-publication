@@ -218,6 +218,7 @@ Reports/                                         API, functional and metadata re
 | [TMFC011-ResourceOrderManagement](components/TMFC011-ResourceOrderManagement/component-index.json) | [1.3.0](components/TMFC011-ResourceOrderManagement/releases/1.3.0/) | 1.2.0, 1.3.0 |
 | [TMFC012-ResourceInventory](components/TMFC012-ResourceInventory/component-index.json) | [2.3.0](components/TMFC012-ResourceInventory/releases/2.3.0/) | 2.2.0, 2.3.0 |
 | [TMFC014-LocationManagement](components/TMFC014-LocationManagement/component-index.json) | [1.3.1](components/TMFC014-LocationManagement/releases/1.3.1/) | 1.2.1, 1.3.1 |
+| [TMFC016-ResourceUsageManagement](components/TMFC016-ResourceUsageManagement/component-index.json) | [0.0.1](components/TMFC016-ResourceUsageManagement/releases/0.0.1/) | 0.0.1 |
 | [TMFC020-DigitalIdentityManagement](components/TMFC020-DigitalIdentityManagement/component-index.json) | [1.2.0](components/TMFC020-DigitalIdentityManagement/releases/1.2.0/) | 1.1.0, 1.2.0 |
 | [TMFC022-PartyPrivacyManagement](components/TMFC022-PartyPrivacyManagement/component-index.json) | [1.2.0](components/TMFC022-PartyPrivacyManagement/releases/1.2.0/) | 1.1.0, 1.2.0 |
 | [TMFC023-PartyInteractionManagement](components/TMFC023-PartyInteractionManagement/component-index.json) | [1.2.2](components/TMFC023-PartyInteractionManagement/releases/1.2.2/) | 1.1.2, 1.2.2 |

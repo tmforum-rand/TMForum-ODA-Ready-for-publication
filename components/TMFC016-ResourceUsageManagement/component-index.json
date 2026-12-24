@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "component": {
+    "id": "TMFC016",
+    "name": "ResourceUsageManagement",
+    "key": "TMFC016-ResourceUsageManagement"
+  },
+  "latest": "0.0.1",
+  "latestByStatus": {
+    "backlog": "0.0.1"
+  },
+  "releases": [
+    {
+      "version": "0.0.1",
+      "status": "backlog",
+      "tag": "TMFC016-ResourceUsageManagement/v0.0.1-backlog",
+      "releaseId": "f86f243e378a28b2",
+      "path": "components/TMFC016-ResourceUsageManagement/releases/0.0.1/",
+      "manifest": "components/TMFC016-ResourceUsageManagement/releases/0.0.1/release-manifest.json",
+      "manifestSha256": "50d335f5d714ea5baaaf4dfba456164d201e1bdd1530c0ff8b04c945681ff6df",
+      "source": {
+        "repository": "tmforum-rand/TMForum-ODA-Component-Specification",
+        "commit": "1eccbc7aeb87cb22f8569c077411571a67a423d0"
+      },
+      "eligibility": {
+        "rule": "v2_0:release-status",
+        "ctkEligible": false
+      },
+      "s3": {
+        "prefix": "s3://oda-production/v2.0.0/TMFC016/",
+        "status": "published"
+      },
+      "publishedAt": "2026-12-24T10:58:06Z"
+    }
+  ]
+}

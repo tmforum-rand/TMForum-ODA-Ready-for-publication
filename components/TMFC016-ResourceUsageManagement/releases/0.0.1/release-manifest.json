@@ -1,0 +1,100 @@
+{
+  "contractVersion": 1,
+  "releaseId": "f86f243e378a28b2",
+  "component": {
+    "id": "TMFC016",
+    "name": "ResourceUsageManagement",
+    "key": "TMFC016-ResourceUsageManagement",
+    "sourceDir": "TMFC016-ResourceUsageManagement"
+  },
+  "source": {
+    "repository": "tmforum-rand/TMForum-ODA-Component-Specification",
+    "tag": "TMFC016-ResourceUsageManagement/v0.0.1-backlog",
+    "commit": "1eccbc7aeb87cb22f8569c077411571a67a423d0",
+    "version": "0.0.1",
+    "status": "backlog",
+    "statusRaw": "backlog",
+    "releaseNotes": {
+      "path": "specifications/TMFC016-ResourceUsageManagement/ReleaseNotes/RELEASE_NOTES.md",
+      "section": "0.0.1 (backlog)",
+      "files": [
+        {
+          "path": "ReleaseNotes/RELEASE_NOTES.md",
+          "sha256": "3a16e6503320c1ee2560f4866317e4aa301d347fca27d93110c90d0d4384c5e4"
+        }
+      ]
+    }
+  },
+  "processing": {
+    "apiVersion": "oda.tmforum.org/v1",
+    "schema": {
+      "version": "2.0.0",
+      "sha256": "d4ebcc201bed24fa0508a06c91affb8f95c7a5c0025024fe30d25e2f3531a2d9"
+    },
+    "handler": "v2_0",
+    "odaCiCommit": "90ee468901bc0f7f34c13e38ccce610955c74f7a",
+    "apiIndex": {
+      "sha256": "da9a9dcf24401fd68f8607723dce72e217499f9b6e11523da6e9ae1b869decfb"
+    }
+  },
+  "eligibility": {
+    "rule": "v2_0:release-status",
+    "eligible": false,
+    "detail": "TMFC016-ResourceUsageManagement status backlog is listed in V2_0_S3_STRAPI_RELEASE_STATUS (backlog, preview, production, roadmap) and not listed in V2_0_CTK_RELEASE_STATUS (preview, production)"
+  },
+  "ctk": {
+    "packaging": "none"
+  },
+  "artifacts": [
+    {
+      "role": "release-notes",
+      "path": "ReleaseNotes/RELEASE_NOTES.md",
+      "mediaType": "text/markdown",
+      "size": 117,
+      "sha256": "3a16e6503320c1ee2560f4866317e4aa301d347fca27d93110c90d0d4384c5e4",
+      "targets": [
+        "rfp"
+      ]
+    },
+    {
+      "role": "specification-generated",
+      "path": "Specification/TMFC016-ResourceUsageManagement.yaml",
+      "mediaType": "text/yaml",
+      "size": 7561,
+      "sha256": "b2297dc050a3f4ec0e53f529ec5690a60a731ac62ffc3304a880376eb9646e4d",
+      "targets": [
+        "rfp",
+        "s3"
+      ]
+    },
+    {
+      "role": "specification-document",
+      "path": "TMFC016_Resource_Usage_Management.pdf",
+      "mediaType": "application/pdf",
+      "size": 409347,
+      "sha256": "5b4efed30d3e65d81d12bdabf0782569cc9764bc674e361b004bc0566786d074",
+      "targets": [
+        "rfp",
+        "s3"
+      ]
+    }
+  ],
+  "publication": {
+    "s3": {
+      "prefix": "s3://oda-production/v2.0.0/TMFC016/",
+      "status": "published",
+      "at": "2026-12-24T10:57:41Z"
+    },
+    "rfp": {
+      "status": "published",
+      "tag": "TMFC016-ResourceUsageManagement/v0.0.1-backlog",
+      "at": "2026-12-24T10:58:06Z"
+    }
+  },
+  "provenance": {
+    "workflowRun": "https://github.com/tmforum-rand/TMForum-ODA-CI/actions/runs/51570021184",
+    "runAttempt": 1,
+    "builtAt": "2026-12-24T10:57:05Z",
+    "requestId": "b7692f8fabb1ce52"
+  }
+}
